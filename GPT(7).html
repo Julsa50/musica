@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pedro Sidney Player</title>
+
+<style>
+
+:root{
+--azul-fundo:#050a15;
+--azul-bloco:#151e33;
+--dourado:#ffcc00;
+}
+
+body{
+background:var(--azul-fundo);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+font-family:Arial Black;
+overflow:hidden;
+}
+
+/* FUNDO ESTRELADO */
+
+.stars-bg{
+position:absolute;
+width:100%;
+height:100%;
+z-index:-1;
+
+background-image:
+radial-gradient(6px 6px at 10% 20%,white,transparent),
+radial-gradient(8px 8px at 80% 80%,white,transparent),
+radial-gradient(10px 10px at 50% 10%,white,transparent);
+
+background-size:700px 700px;
+animation:starsMove 20s linear infinite alternate;
+}
+
+/* CARTÃO */
+
+.player-card{
+
+width:680px;
+min-height:680px;
+
+background:var(--azul-bloco);
+
+border-radius:40px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+padding:40px 20px;
+
+border:2px solid rgba(255,204,0,0.2);
+
+box-shadow:0 0 70px rgba(255,204,0,0.4);
+
+animation:pulse 3s ease-in-out infinite;
+
+}
+
+/* VINIL */
+
+.turntable{
+position:relative;
+}
+
+.vinyl-disc{
+
+width:240px;
+height:240px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+repeating-radial-gradient(
+circle at center,
+#1a1a1a 0px,
+#1a1a1a 2px,
+#000 4px,
+#000 6px
+);
+
+box-shadow:
+0 12px 35px rgba(0,0,0,0.9),
+inset 0 0 20px rgba(255,255,255,0.05);
+
+}
+
+.playing .vinyl-disc{
+animation:spin 3s linear infinite;
+}
+
+/* AGULHA */
+
+.tonearm{
+
+position:absolute;
+
+width:140px;
+height:6px;
+
+background:#b0aeae;
+
+top:20px;
+right:-60px;
+
+transform-origin:left center;
+
+transform:rotate(-35deg);
+
+transition:transform .6s ease;
+
+border-radius:4px;
+
+box-shadow:0 0 10px rgba(0,0,0,.6);
+
+}
+
+.playing .tonearm{
+transform:rotate(-10deg);
+}
+
+/* LABEL */
+
+.label{
+
+width:180px;
+height:180px;
+
+border-radius:50%;
+
+background-image:url('SAX Y SAUDADE.png');
+
+background-size:cover;
+background-position:center;
+
+box-shadow:inset 0 0 10px rgba(0,0,0,0.6);
+
+}
+
+.vinyl-hole{
+
+position:absolute;
+
+width:12px;
+height:12px;
+
+background:black;
+
+border-radius:50%;
+
+}
+
+/* INFO */
+
+.info{
+text-align:center;
+color:white;
+margin:20px 0;
+}
+
+.song-title{
+font-size:22px;
+margin:0;
+}
+
+.artist{
+color:var(--dourado);
+margin:6px 0;
+font-size:16px;
+}
+
+.brand{
+font-size:10px;
+letter-spacing:2px;
+color:#d4af37;
+}
+
+/* PLAYLIST */
+
+.playlist{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+margin-bottom:20px;
+}
+
+.track{
+
+background:#0d1425;
+
+padding:6px 10px;
+
+border-radius:10px;
+
+color:#fff;
+font-size:11px;
+
+cursor:pointer;
+
+border:1px solid rgba(255,204,0,.2);
+
+transition:.2s;
+
+}
+
+.track:hover{
+background:var(--dourado);
+color:black;
+}
+
+/* PROGRESSO */
+
+.progress{
+
+width:80%;
+height:6px;
+
+background:#0c1322;
+
+border-radius:10px;
+
+overflow:hidden;
+
+margin-bottom:10px;
+
+}
+
+.progress-bar{
+
+height:100%;
+
+width:0%;
+
+background:var(--dourado);
+
+}
+
+/* EQUALIZADOR */
+
+.eq{
+
+display:flex;
+gap:6px;
+
+height:40px;
+
+align-items:flex-end;
+
+margin:20px 0;
+
+opacity:.3;
+
+}
+
+.playing .eq{
+opacity:1;
+}
+
+.bar{
+
+width:12px;
+height:10px;
+
+background:var(--dourado);
+
+border-radius:3px;
+
+}
+
+.playing .bar{
+animation:dance .5s infinite alternate;
+}
+
+.bar:nth-child(odd){
+animation-delay:.15s;
+}
+
+/* VOLUME */
+
+.volume{
+margin-bottom:20px;
+}
+
+.volume input{
+width:120px;
+}
+
+/* BOTÃO */
+
+.play-btn{
+
+width:70px;
+height:70px;
+
+background:var(--dourado);
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+cursor:pointer;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+
+transition:.25s;
+
+}
+
+.play-btn:hover{
+transform:scale(1.1);
+}
+
+/* ANIMAÇÕES */
+
+@keyframes spin{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+
+@keyframes dance{
+from{height:10px}
+to{height:40px}
+}
+
+@keyframes pulse{
+0%,100%{box-shadow:0 0 40px rgba(255,204,0,.3);}
+50%{box-shadow:0 0 90px rgba(255,204,0,.7);}
+}
+
+@keyframes starsMove{
+from{background-position:0 0}
+to{background-position:1200px 1200px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars-bg"></div>
+
+<div class="player-card" id="player">
+
+<div class="turntable">
+
+<div class="vinyl-disc">
+
+<div class="label"></div>
+<div class="vinyl-hole"></div>
+
+</div>
+
+<div class="tonearm"></div>
+
+</div>
+
+<div class="info">
+
+<h1 class="song-title">VUELVE AMOR MIO</h1>
+
+<div class="artist">PEDRO SIDNEY 🎤</div>
+
+<div class="brand">WMN · WORLD MUSIC NETWORK</div>
+
+</div>
+
+<div class="playlist">
+
+<div class="track" data-mp3="VUELVE AMOR MIO.mp3" data-title="VUELVE AMOR MIO" data-cover="VUELVE AMOR MIO.png">VUELVE AMOR MIO</div>
+<div class="track" data-mp3="O PESCADOR.mp3" data-title="O PESCADOR" data-cover="O_Pescador.png">O PESCADOR</div>
+<div class="track" data-mp3="MINHA LUZ.mp3" data-title="MINHA LUZ" data-cover="Minha_Luz.png">MINHA LUZ</div>
+<div class="track" data-mp3="AMOR EM AGOSTO.mp3" data-title="AMOR EM AGOSTO" data-cover="Amor_em_Agosto_Capa.png">AMOR EM AGOSTO</div>
+<div class="track" data-mp3="SEM TI.mp3" data-title="SEM TI" data-cover="Sem_Ti.png">SEM TI</div>
+
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="eq">
+
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+
+</div>
+
+<div class="volume">
+<input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+</div>
+
+<div class="play-btn" onclick="togglePlayer()">
+
+<svg id="play" width="34" height="34" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z" fill="black"/>
+</svg>
+
+<svg id="pause" width="34" height="34" viewBox="0 0 24 24" style="display:none">
+<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="black"/>
+</svg>
+
+</div>
+
+</div>
+
+<audio id="audio" src="VUELVE AMOR MIO.mp3"></audio>
+
+<script>
+
+const audio=document.getElementById("audio")
+const player=document.getElementById("player")
+
+const play=document.getElementById("play")
+const pause=document.getElementById("pause")
+
+const tracks=document.querySelectorAll(".track")
+
+const progress=document.getElementById("progress")
+
+const volume=document.getElementById("volume")
+
+function togglePlayer(){
+
+if(audio.paused){
+
+audio.play()
+player.classList.add("playing")
+
+play.style.display="none"
+pause.style.display="block"
+
+}else{
+
+audio.pause()
+player.classList.remove("playing")
+
+play.style.display="block"
+pause.style.display="none"
+
+}
+
+}
+
+/* TROCAR MÚSICA */
+
+tracks.forEach(track=>{
+
+track.addEventListener("click",()=>{
+
+audio.src=track.dataset.mp3
+
+document.querySelector(".song-title").textContent=track.dataset.title
+
+document.querySelector(".label").style.backgroundImage="url('"+track.dataset.cover+"')"
+
+audio.play()
+
+player.classList.add("playing")
+
+play.style.display="none"
+pause.style.display="block"
+
+})
+
+})
+
+/* AUTO NEXT */
+
+audio.addEventListener("ended",()=>{
+
+let current=[...tracks].findIndex(t=>audio.src.includes(t.dataset.mp3))
+
+let next=tracks[current+1]
+
+if(next) next.click()
+
+})
+
+/* PROGRESSO */
+
+audio.addEventListener("timeupdate",()=>{
+
+let percent=(audio.currentTime/audio.duration)*100
+
+progress.style.width=percent+"%"
+
+})
+
+/* VOLUME */
+
+volume.addEventListener("input",()=>{
+
+audio.volume=volume.value
+
+})
+
+</script>
+
+</body>
+</html>
